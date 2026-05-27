@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      font-family: Arial;
+    }
+    .calculator {
+      width: 300px;
+      background: #222;
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .display {
+      background: black;
+      color: lime;
+      font-size: 28px;
+      padding: 10px;
+      text-align: right;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #555; }
+    .op { background: orange; }
+    .eq { background: green; grid-column: span 2; }
+    .clr { background: red; }
+  </style>
+</head>
+<body>
+
+<div class="calculator">
+  <div id="display" class="display">0</div>
+  <div class="buttons">
+    <button class="clr" onclick="clr()">C</button>
+    <button class="op" onclick="add('/')">/</button>
+    <button class="op" onclick="add('*')">*</button>
+    <button onclick="del()">⌫</button>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="op" onclick="add('-')">-</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="op" onclick="add('+')">+</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('.')">.</button>
+
+    <button onclick="add('0')">0</button>
+    <button class="eq" onclick="calc()">=</button>
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function add(v){
+  if(display.innerText === "0") display.innerText = v;
+  else display.innerText += v;
+}
+
+function clr(){
+  display.innerText = "0";
+}
+
+function del(){
+  display.innerText = display.innerText.slice(0,-1) || "0";
+}
+
+function calc(){
+  try{
+    display.innerText = eval(display.innerText);
+  }catch{
+    display.innerText = "Error";
+  }
+}
+</script>
+
+</body>
+</html>
